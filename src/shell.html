@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>資工 400 張圖看懂計算機核心觀念</title>
+<meta name="claude:search" content="一本九冊的資訊工程圖解教材，400 張圖涵蓋計算機基礎、演算法、資料庫、網路、作業系統、軟體工程、資訊安全、雲端與 DevOps、人工智慧。每頁一張 SVG 圖解，附說明、重點與對照的原文經典教科書章節。像一本有目錄、頁碼與分冊色彩的線上電子書，可搜尋、可依冊翻閱。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a calm, exact textbook, the voice of a good technical publisher
+   IDEA the printed book itself: volume chips, a dotted-leader table of contents, one numbered page per figure
+   PICTURE cover = a mosaic of all 400 pages tinted by volume; each page = one large hand-built SVG diagram
+   COLOUR white paper, near-black ink, nine volume colours from the user's own chips (blue, teal, maroon, olive, purple, red, green)
+   TYPE Noto Sans TC 900 for titles, Noto Sans TC for text, JetBrains Mono for code and bits
+   LAYOUT top bar of chips; cover title across the top with the mosaic beneath; pages = figure left, notes right, stacked under 1080px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12161b);--paper:light-dark(#ffffff,#171c22);--ink:light-dark(#1b2129,#e4e8ec);--mut:light-dark(#5b6570,#9ba4ae);--line:light-dark(#d8dde3,#2d343c);--line2:light-dark(#b9c1ca,#46505b);--soft:light-dark(#f4f6f8,#1d232a);--codebg:light-dark(#1e2633,#0c1015);--on:light-dark(#ffffff,#10151a);--c0:#2b5f8e;--c:light-dark(var(--c0),color-mix(in oklab,var(--c0) 52%,white));--tint:color-mix(in oklab,var(--c) 9%,var(--paper));--tint2:color-mix(in oklab,var(--c) 27%,var(--paper))}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:color-mix(in oklab,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);z-index:5}
+@media(min-width:900px){.top{position:sticky;top:0}}
+.topin{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.brand{font-weight:900;text-decoration:none;font-size:17px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 520px}
+.chip{--c:light-dark(var(--c0),color-mix(in oklab,var(--c0) 52%,white));display:inline-flex;align-items:center;min-height:36px;padding:4px 14px;border:1.5px solid var(--c);border-radius:999px;color:var(--c);font-weight:700;font-size:14.5px;text-decoration:none;white-space:nowrap;transition:background .15s}
+.chip:hover{background:var(--tint)}
+.chip[aria-current=page]{background:var(--c);color:var(--on)}
+.chip:focus-visible,.tile:focus-visible,.tr:focus-visible,.btn:focus-visible,#q:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.srch{position:relative;flex:0 1 260px}
+#q{width:100%;font:inherit;font-size:16px;min-height:40px;padding:6px 12px;border:1.5px solid var(--line2);border-radius:10px;background:var(--paper);color:var(--ink)}
+#res{position:absolute;right:0;top:46px;width:min(420px,92vw);max-height:60vh;overflow:auto;background:var(--paper);border:1px solid var(--line2);border-radius:12px;box-shadow:0 8px 24px rgb(0 0 0/.12);display:none;z-index:9}
+#res.on{display:block}
+#res a{display:flex;gap:10px;padding:9px 14px;text-decoration:none;border-bottom:1px solid var(--line)}
+#res a:hover,#res a:focus{background:var(--soft)}
+#res .n{font-family:"JetBrains Mono",monospace;color:var(--c);font-size:13px;padding-top:2px}
+#res .v{margin-left:auto;color:var(--mut);font-size:13px;white-space:nowrap}
+#res p{margin:0;padding:12px 14px;color:var(--mut)}
+h1,h2,h3{line-height:1.12;letter-spacing:-.01em;text-wrap:balance;margin:0}
+.cover h1{font-size:clamp(34px,5.4vw,60px);font-weight:900}
+.cover h1 b{color:#2b5f8e;color:light-dark(#2b5f8e,#8fb6dc)}
+.lede{font-size:17px;max-width:62ch;margin:14px 0 0;color:var(--ink)}
+.cvtop{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 40px;align-items:end}
+.figs{display:grid;grid-template-columns:repeat(3,auto);gap:4px 26px;justify-content:start}
+.figs b{font-size:clamp(28px,4vw,44px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.figs span{color:var(--mut);font-size:14px}
+.mosaic{display:grid;grid-template-columns:repeat(auto-fill,minmax(25px,1fr));gap:4px;margin-top:28px}
+.tile{--c:light-dark(var(--c0),color-mix(in oklab,var(--c0) 52%,white));aspect-ratio:1;border-radius:4px;background:color-mix(in oklab,var(--c) var(--k),var(--paper));display:block;transition:transform .12s}
+.tile:hover,.tile:focus{transform:scale(1.35);z-index:2;position:relative;background:var(--c)}
+#mcap{min-height:1.7em;margin:12px 0 0;color:var(--mut);font-size:15px}
+#mcap b{color:var(--ink)}
+.sech{font-size:clamp(26px,3.2vw,36px);font-weight:900;margin-bottom:20px}
+.tocg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 44px}
+.vt h3{--c:light-dark(var(--c0),color-mix(in oklab,var(--c0) 52%,white));color:var(--c);font-size:22px;font-weight:900;margin:0 0 6px}
+.vt h3 a{text-decoration:none}
+.tr{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:7px 0;border-bottom:2px dotted var(--line2);text-decoration:none;font-size:16.5px}
+.tr:hover .tt{color:var(--c)}
+.tr .n,.tr .pp{color:var(--mut);font-variant-numeric:tabular-nums;font-size:15px}
+.tr .pp{text-align:right}
+.more{display:inline-block;margin-top:8px;color:var(--c);font-weight:700;text-decoration:none;font-size:15px}
+.refl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px 44px}
+.refl h3{--c:light-dark(var(--c0),color-mix(in oklab,var(--c0) 52%,white));color:var(--c);font-size:18px;margin-bottom:8px}
+.refl ol,.vrefs ol{margin:0;padding-left:1.3em}
+.refl li,.vrefs li{margin:0 0 8px;font-size:15px;line-height:1.5}
+.refl li i,.vrefs li i{font-style:normal;font-weight:700}
+.refl li span,.vrefs li span{color:var(--mut)}
+.vhead{background:var(--c);color:var(--on)}
+.vhead .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+.vhead h1{font-size:clamp(38px,5.5vw,62px);font-weight:900}
+.vno{font-size:20px;font-weight:700;margin:0 0 8px}
+.ven{font-size:18px;margin:10px 0 0;opacity:.9}
+.vmeta{margin:14px 0 0;font-size:15px;opacity:.9}
+.vrefs{background:color-mix(in oklab,var(--on) 10%,transparent);border-radius:14px;padding:18px 20px}
+.vrefs h2{font-size:16px;margin-bottom:10px}
+.vrefs li span{color:inherit;opacity:.8}
+.vtoc{columns:2 340px;column-gap:44px}
+.vtoc .tr{break-inside:avoid}
+.pg{content-visibility:auto;contain-intrinsic-size:auto 640px;border-top:2px solid var(--ink);padding:22px 0 40px}
+.pghd{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
+.pghd .no{font:600 15px "JetBrains Mono",monospace;color:var(--on);background:var(--c);border-radius:6px;padding:2px 8px}
+.pghd h2{font-size:clamp(23px,2.6vw,30px);font-weight:900}
+.pghd .pn{margin-left:auto;color:var(--mut);font-size:14px;white-space:nowrap}
+.pgb{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px 36px;align-items:start}
+.sv{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 10px}
+.dg{display:block;width:100%;height:auto;margin:0 auto;min-width:520px;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.tx p{margin:0 0 14px;max-width:62ch}
+.tx h3{font-size:15px;color:var(--c);margin:0 0 6px}
+.tx ul{margin:0 0 16px;padding-left:1.2em}
+.tx li{margin-bottom:5px}
+.src{font-size:14px;color:var(--mut);border-left:3px solid var(--c);padding-left:12px;line-height:1.55}
+.src i{font-style:normal;color:var(--ink);font-weight:500}
+.flash{animation:fl 1.6s ease-out}
+@keyframes fl{0%{background:var(--tint2)}100%{background:transparent}}
+.pnav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:10px;border:1.5px solid var(--c);color:var(--c);font-weight:700;text-decoration:none}
+.btn:hover{background:var(--tint)}
+.note{color:var(--mut);font-size:14px;margin:18px 0 0}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+.dg text{fill:var(--ink);font-size:13.5px}
+.dg .b{font-weight:600}
+.dg .mu{fill:var(--mut)}
+.dg .el{fill:var(--c);font-weight:700;paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.dg .bx{fill:var(--tint);stroke:var(--c);stroke-width:1.4}
+.dg .bx.hl{fill:var(--tint2);stroke-width:2.4}
+.dg .hd{fill:var(--c)}
+.dg .hd.hl2{fill:color-mix(in oklab,var(--c) 70%,var(--ink))}
+.dg .thx{fill:var(--on);font-weight:700}
+.dg .thx.sm{font-weight:400}
+.dg .th{fill:var(--c)}
+.dg .hlr{fill:var(--tint2)}
+.dg .bx2{fill:var(--soft);stroke:var(--line)}
+.dg .note{fill:color-mix(in oklab,#f2c94c 22%,var(--paper));stroke:color-mix(in oklab,#c9a227 60%,var(--paper))}
+.dg .ln{stroke:var(--mut);stroke-width:1.6;fill:none}
+.dg .ln.ac{stroke:var(--c);stroke-width:2.4}
+.dg .dash{stroke-dasharray:5 4}
+.dg .life{stroke:var(--line2);stroke-width:1.2}
+.dg .thin{stroke:var(--line2);stroke-width:.9}
+.dg .rule{stroke:var(--line);stroke-width:1}
+.dg .ax{stroke:var(--ink);stroke-width:1.3}
+.dg .cell{fill:var(--paper);stroke:var(--line2);stroke-width:1.2}
+.dg .cell.hl{fill:var(--tint2);stroke:var(--c)}
+.dg .mono{font-family:"JetBrains Mono",Consolas,monospace;font-size:13px}
+.dg .code{fill:var(--codebg)}
+.dg .codetx{fill:#e6edf3;white-space:pre}
+.dg .codemu{fill:#8b98a8}
+.dg .bar{fill:color-mix(in oklab,var(--c) 45%,var(--paper))}
+.dg .bar.hl{fill:var(--c)}
+.dg .g0{fill:var(--c)}
+.dg .g1{fill:color-mix(in oklab,var(--c) 45%,var(--paper))}
+.dg .g2{fill:color-mix(in oklab,var(--c) 22%,var(--paper));stroke:var(--c);stroke-width:1}
+.dg .g3{fill:var(--soft);stroke:var(--line2)}
+.dg .cv{fill:none;stroke-width:2.6;stroke-linecap:round}
+.dg .c0{stroke:var(--c)}
+.dg .c1{stroke:var(--ink)}
+.dg .c2{stroke:var(--c);stroke-dasharray:7 5}
+.dg .c3{stroke:var(--mut);stroke-dasharray:2 4}
+.dg .c4{stroke:var(--mut)}
+.dg .pt{fill:var(--c)}
+.dg .pt1{fill:var(--ink)}
+.dg .pt2{fill:none;stroke:var(--mut);stroke-width:1.6}
+.dg .star{fill:var(--paper);stroke:var(--c);stroke-width:3.5}
+.dg .xm{stroke:var(--ink);stroke-width:3.5}
+.dg .nb{fill:color-mix(in oklab,var(--c) 10%,transparent);stroke:var(--c);stroke-width:1.4}
+.dg .nb.last{fill:color-mix(in oklab,var(--c) 22%,transparent);stroke-width:2.2}
+.dg .vn{fill-opacity:.16;stroke-width:1.6}
+.dg .v0{fill:var(--c);stroke:var(--c)}
+.dg .v1{fill:var(--ink);stroke:var(--ink)}
+.dg .v2{fill:var(--mut);stroke:var(--mut)}
+.dg .ct{fill:var(--c);font-weight:900;font-size:17px}
+.dg .vs{fill:var(--c);font-weight:900;font-size:18px}
+@media(max-width:1080px){.pgb{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.cvtop,.vhead .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.brand{flex-basis:100%}.chip{font-size:13.5px;padding:4px 11px}.srch{flex-basis:100%}.pghd{flex-wrap:wrap}.pghd .pn{margin-left:0}.mosaic{grid-template-columns:repeat(auto-fill,minmax(19px,1fr));gap:3px}.figs{gap:4px 18px}}
+@media(prefers-reduced-motion:reduce){.flash{animation:none}.tile{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:#5b6570;fill:context-stroke"/></marker></defs></svg>
+<header class="top"><div class="topin">
+  <a class="brand" href="#home">資工 400 張圖</a>
+  <nav class="chips" id="chips" aria-label="分冊"></nav>
+  <div class="srch"><input id="q" type="search" placeholder="搜尋圖名，例如 TCP、快取、梯度" autocomplete="off" aria-label="搜尋圖名"><div id="res" role="listbox"></div></div>
+</div></header>
+<main id="main"><section class="band"><div class="wrap"><h1>資工 400 張圖看懂計算機核心觀念</h1><p class="lede">正在排版 400 張圖解……</p></div></section></main>
+<footer class="band"><div class="wrap">圖解與文字為本教材原創撰寫，觀念對照各原文教科書的章節，方便延伸閱讀；未轉載任何原書圖片或文字。</div></footer>
+<script>
+/*BOOKS*/
+</script>
+<script>
+/*ENGINE*/
+</script>
+<script>
+/*DATA*/
+</script>
+<script>
+{
+const B = window.BOOK, esc = B.esc, main = document.getElementById('main');
+const ZH = ['一', '二', '三', '四', '五', '六', '七', '八', '九'];
+const all = [];
+B.vols.forEach((v, vi) => { v.first = all.length + 1; v.items.forEach((it, j) => all.push({ vi, j, no: all.length + 1, t: it[0], d: it[1], x: it[2], k: it[3], r: it[4] })); });
+const pad = n => String(n).padStart(3, '0'), page = n => n + 9, total = all.length;
+const sty = v => `style="--c0:${v.c}"`;
+const nBooks = new Set(B.vols.flatMap(v => v.books)).size;
+document.getElementById('chips').innerHTML = B.vols.map((v, i) => `<a class="chip" ${sty(v)} href="#v${i + 1}" data-v="${i}">${i + 1} ${esc(v.zh)}</a>`).join('');
+const tocRow = it => `<a class="tr" href="#f-${pad(it.no)}"><span class="n">${pad(it.no)}</span><span class="tt">${esc(it.t)}</span><span class="pp">${page(it.no)}</span></a>`;
+const bookLi = c => { const b = B.refs[c]; return b ? `<li><i>${esc(b[0])}</i><br><span>${esc(b[1])} · ${esc(b[2])}</span></li>` : ''; };
+const refHtml = r => String(r).split(';').map(p => { const [c, ...rest] = p.split('·'); const b = B.refs[c.trim()]; const ch = rest.join('·').trim(); return b ? `<i>${esc(b[0])}</i>${ch ? '，' + esc(ch) : ''}` : esc(p); }).join('；');
+
+function home() {
+  const tiles = all.map(it => `<a class="tile" style="--c0:${B.vols[it.vi].c};--k:${[100, 78, 62, 86][it.no % 4]}%" href="#f-${pad(it.no)}" data-i="${it.no - 1}" aria-label="${pad(it.no)} ${esc(it.t)}"></a>`).join('');
+  main.innerHTML = `<section class="band cover"><div class="wrap">
+    <div class="cvtop"><div><h1>資工 400 張圖<br><b>看懂計算機核心觀念</b></h1>
+      <p class="lede">從位元、電路到 Transformer，每個核心觀念都畫成一張圖：一頁一圖，附重點，並標出它在 CS:APP、CLRS、Kurose &amp; Ross、OSTEP、Database System Concepts、Deep Learning 等原文經典裡的對應章節。</p></div>
+      <div class="figs"><b>${B.vols.length}</b><b>${total}</b><b>${nBooks}</b><span>冊</span><span>張圖解</span><span>本原文經典與標準</span></div></div>
+    <div class="mosaic" id="mosaic">${tiles}</div>
+    <p id="mcap" aria-live="polite">每一格是一頁圖解，顏色代表分冊。把游標移到格子上看圖名，點一下就翻到那一頁。</p>
+  </div></section>
+  <section class="band" id="toc"><div class="wrap"><h2 class="sech">目錄</h2><div class="tocg">${B.vols.map((v, i) => {
+    const its = all.filter(a => a.vi === i);
+    return `<div class="vt" ${sty(v)}><h3><a href="#v${i + 1}">第${ZH[i]}冊　${esc(v.zh)}</a></h3>${its.slice(0, 6).map(tocRow).join('')}<a class="more" href="#v${i + 1}">本冊共 ${its.length} 張圖，看全部 →</a></div>`;
+  }).join('')}</div></div></section>
+  <section class="band" id="refs" style="background:var(--soft)"><div class="wrap"><h2 class="sech">參考原文書</h2><div class="refl">${B.vols.map((v, i) => `<div ${sty(v)}><h3>第${ZH[i]}冊　${esc(v.zh)}</h3><ol>${v.books.map(bookLi).join('')}</ol></div>`).join('')}</div>
+  <p class="note">頁碼依紙本版面編排，第一張圖從第 10 頁開始。各頁的「原文對照」列出該觀念在原書中的章節名稱，版次以上方書目為準。</p></div></section>`;
+  const cap = document.getElementById('mcap'), mo = document.getElementById('mosaic');
+  const show = e => { const t = e.target.closest('.tile'); if (!t) return; const it = all[+t.dataset.i]; cap.innerHTML = `<b>${pad(it.no)}　${esc(it.t)}</b>　第${ZH[it.vi]}冊 ${esc(B.vols[it.vi].zh)} · 第 ${page(it.no)} 頁`; };
+  mo.addEventListener('mouseover', show); mo.addEventListener('focusin', show);
+}
+
+let curVol = -1;
+function vol(i) {
+  if (curVol === i) return; curVol = i;
+  const v = B.vols[i], its = all.filter(a => a.vi === i);
+  const pages = its.map(it => `<article class="pg" id="f-${pad(it.no)}">
+    <div class="pghd"><span class="no">${pad(it.no)}</span><h2>${esc(it.t)}</h2><span class="pn">第 ${page(it.no)} 頁</span></div>
+    <div class="pgb"><div class="sv">${B.render(it.d, it.t)}</div>
+    <div class="tx"><p>${esc(it.x)}</p><h3>重點</h3><ul>${String(it.k).split('｜').map(k => `<li>${esc(k)}</li>`).join('')}</ul><p class="src">原文對照：${refHtml(it.r)}</p></div></div></article>`).join('');
+  const prev = i > 0 ? `<a class="btn" ${sty(B.vols[i - 1])} href="#v${i}">← 第${ZH[i - 1]}冊 ${esc(B.vols[i - 1].zh)}</a>` : `<a class="btn" href="#home">← 回目錄</a>`;
+  const next = i < B.vols.length - 1 ? `<a class="btn" ${sty(B.vols[i + 1])} href="#v${i + 2}">第${ZH[i + 1]}冊 ${esc(B.vols[i + 1].zh)} →</a>` : `<a class="btn" href="#refs">參考原文書 →</a>`;
+  main.innerHTML = `<div ${sty(v)}><section class="band vhead"><div class="wrap">
+      <div><p class="vno">第${ZH[i]}冊</p><h1>${esc(v.zh)}</h1><p class="ven">${esc(v.en)}</p><p class="vmeta">${its.length} 張圖 · 第 ${page(its[0].no)}–${page(its[its.length - 1].no)} 頁</p></div>
+      <div class="vrefs"><h2>本冊對照的原文經典</h2><ol>${v.books.map(bookLi).join('')}</ol></div></div></section>
+    <section class="band"><div class="wrap"><h2 class="sech">本冊目錄</h2><div class="vtoc">${its.map(tocRow).join('')}</div></div></section>
+    <section class="band" style="padding-top:0"><div class="wrap">${pages}</div></section>
+    <section class="band" style="padding-top:0"><div class="wrap pnav">${prev}${next}</div></section></div>`;
+}
+
+function route() {
+  const h = location.hash.slice(1); let m;
+  if ((m = h.match(/^v([1-9])$/)) && B.vols[+m[1] - 1]) { vol(+m[1] - 1); scrollTo(0, 0); }
+  else if ((m = h.match(/^f-(\d{3})$/)) && all[+m[1] - 1]) {
+    vol(all[+m[1] - 1].vi);
+    const el = document.getElementById('f-' + m[1]);
+    if (el) { el.scrollIntoView(); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+  } else { curVol = -1; home(); const t = document.getElementById(h); if (t && (h === 'refs' || h === 'toc')) t.scrollIntoView(); else scrollTo(0, 0); }
+  const cv = (h.match(/^v([1-9])$/) || [])[1] ? +h.slice(1) - 1 : (m && h.startsWith('f-') ? all[+m[1] - 1].vi : -1);
+  document.querySelectorAll('.chip').forEach(c => { if (+c.dataset.v === cv) c.setAttribute('aria-current', 'page'); else c.removeAttribute('aria-current'); });
+}
+addEventListener('hashchange', route);
+route();
+
+const q = document.getElementById('q'), res = document.getElementById('res');
+q.addEventListener('input', () => {
+  const s = q.value.trim().toLowerCase();
+  if (!s) { res.classList.remove('on'); return; }
+  const hit = all.filter(a => (a.t + ' ' + a.k).toLowerCase().includes(s)).slice(0, 30);
+  res.innerHTML = hit.length ? hit.map(a => `<a href="#f-${pad(a.no)}" ${sty(B.vols[a.vi])}><span class="n">${pad(a.no)}</span><span>${esc(a.t)}</span><span class="v">${esc(B.vols[a.vi].zh)}</span></a>`).join('') : '<p>找不到符合的圖名</p>';
+  res.classList.add('on');
+});
+res.addEventListener('click', e => { if (e.target.closest('a')) { res.classList.remove('on'); q.value = ''; } });
+document.addEventListener('click', e => { if (!e.target.closest('.srch')) res.classList.remove('on'); });
+q.addEventListener('keydown', e => { if (e.key === 'Escape') { res.classList.remove('on'); q.blur(); } if (e.key === 'Enter') { const a = res.querySelector('a'); if (a) { location.hash = a.getAttribute('href'); res.classList.remove('on'); q.value = ''; } } });
+}
+</script>
+</body>
+</html>
